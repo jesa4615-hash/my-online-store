@@ -1,0 +1,9 @@
+{
+  "name": "office-supplies-store",
+  "version": "1.0.0",
+  "description": "Office supplies e-commerce with PayMongo and Supabase",
+  "main": "index.html",
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  }
+}
