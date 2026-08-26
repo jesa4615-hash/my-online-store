@@ -14,7 +14,7 @@
   <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
         <span class="text-2xl font-black tracking-tight text-blue-600">APEX<span class="text-slate-800">OFFICE</span></span>
       </div>
       <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
@@ -42,7 +42,6 @@
 
     <!-- HOME VIEW -->
     <section id="view-home" class="view-section">
-      <!-- Hero Section (Rule of Thirds Design) -->
       <div class="max-w-7xl mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
         <div class="lg:col-span-2 space-y-6">
           <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Workspace Perfection</span>
@@ -134,7 +133,7 @@
       </div>
     </section>
 
-    <!-- SELLER / BUYER DASHBOARD VIEW -->
+    <!-- DASHBOARD VIEW -->
     <section id="view-dashboard" class="view-section hidden max-w-7xl mx-auto px-6 py-16 space-y-12">
       <div class="flex justify-between items-center border-b border-slate-200 pb-6">
         <div>
@@ -146,7 +145,6 @@
         </button>
       </div>
       
-      <!-- Sales or Bought History -->
       <div class="space-y-6">
         <h3 class="text-xl font-bold" id="history-title">Transaction History</h3>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -169,7 +167,7 @@
 
   </main>
 
-  <!-- SITEMAP & FOOTER -->
+  <!-- FOOTER & SITEMAP -->
   <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 mt-24 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
       <div class="space-y-4">
@@ -203,12 +201,12 @@
     </div>
   </footer>
 
-  <!-- MODALS (Login, Register, Add Product, Review) -->
+  <!-- MODALS -->
   <div id="login-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
       <div class="flex justify-between items-center">
         <h3 class="text-2xl font-bold">Welcome Back</h3>
-        <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-slate-600 font-bold">&times;</button>
+        <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
       </div>
       <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
@@ -228,33 +226,33 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
       <div class="flex justify-between items-center">
         <h3 class="text-2xl font-bold">Create Account</h3>
-        <button onclick="closeModal('register-modal')" class="text-slate-400 hover:text-slate-600 font-bold">&times;</button>
+        <button onclick="closeModal('register-modal')" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
       </div>
       <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Full Name</label>
-          <input type="text" id="reg-name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+          <input type="text" id="reg-name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Email Address</label>
-          <input type="email" id="reg-email" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+          <input type="email" id="reg-email" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Password</label>
-          <input type="password" id="reg-password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+          <input type="password" id="reg-password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">GCash Number (e.g. 0917XXXXXXX)</label>
-          <input type="text" id="reg-gcash" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+          <input type="text" id="reg-gcash" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Account Role</label>
-          <select id="reg-role" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm bg-white">
+          <select id="reg-role" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white">
             <option value="buyer">Buyer (Purchase Office Supplies)</option>
             <option value="seller">Seller (Post & Sell Products)</option>
           </select>
         </div>
-        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors">Register Now</button>
+        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700">Register Now</button>
       </form>
     </div>
   </div>
@@ -263,7 +261,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
       <div class="flex justify-between items-center">
         <h3 class="text-2xl font-bold">Post Office Supply Product</h3>
-        <button onclick="closeModal('product-modal')" class="text-slate-400 hover:text-slate-600 font-bold">&times;</button>
+        <button onclick="closeModal('product-modal')" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
       </div>
       <form id="product-form" onsubmit="handlePostProduct(event)" class="space-y-4">
         <div>
@@ -293,36 +291,30 @@
     </div>
   </div>
 
-  <!-- VOICEFLOW AI CHATBOT EMBED -->
-  <script type="text/javascript">
-    (function(d, t) {
-      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
-      v.onload = function() {
-        window.voiceflow.chat.load({
-          verify: { projectID: 'YOUR_VOICEFLOW_PROJECT_ID' },
-          url: 'general-runtime.voiceflow.com',
-          versionID: 'production'
-        });
-      }
-      v.src = "https://cdn.voiceflow.com/widget/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
-    })(document, 'script');
-  </script>
-
-  <!-- APP FRONTEND LOGIC -->
+  <!-- APPLICATION LOGIC WITH SAFEGUARDS -->
   <script>
-    // Initialize Supabase Client
     const SUPABASE_URL = 'YOUR_SUPABASE_URL';
     const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
+    
+    let supabase = null;
     let currentUser = null;
     let userProfile = null;
 
+    if (SUPABASE_URL !== 'YOUR_SUPABASE_URL' && window.supabase) {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
-        currentUser = session.user;
-        await fetchUserProfile();
+      if (supabase) {
+        try {
+          const { data: { session } } = await supabase.auth.getSession();
+          if (session) {
+            currentUser = session.user;
+            await fetchUserProfile();
+          }
+        } catch (err) {
+          console.warn('Supabase session check skipped/failed:', err.message);
+        }
       }
       updateAuthUI();
       loadProducts();
@@ -330,17 +322,29 @@
 
     function switchView(viewName) {
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`view-${viewName}`).classList.remove('hidden');
-      window.scrollTo(0,0);
-      if (viewName === 'store') loadProducts();
-      if (viewName === 'dashboard') loadDashboardHistory();
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        window.scrollTo(0, 0);
+        if (viewName === 'store') loadProducts();
+        if (viewName === 'dashboard') loadDashboardHistory();
+      }
     }
 
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('hidden');
+    }
 
     async function handleRegister(e) {
       e.preventDefault();
+      if (!supabase) return alert('Please configure your Supabase URL and Anon Key first.');
+
       const email = document.getElementById('reg-email').value;
       const password = document.getElementById('reg-password').value;
       const full_name = document.getElementById('reg-name').value;
@@ -360,6 +364,8 @@
 
     async function handleLogin(e) {
       e.preventDefault();
+      if (!supabase) return alert('Please configure your Supabase URL and Anon Key first.');
+
       const email = document.getElementById('login-email').value;
       const password = document.getElementById('login-password').value;
 
@@ -374,7 +380,7 @@
     }
 
     async function logout() {
-      await supabase.auth.signOut();
+      if (supabase) await supabase.auth.signOut();
       currentUser = null;
       userProfile = null;
       updateAuthUI();
@@ -382,34 +388,48 @@
     }
 
     async function fetchUserProfile() {
+      if (!supabase || !currentUser) return;
       const { data } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
       userProfile = data;
     }
 
     function updateAuthUI() {
+      const authGuest = document.getElementById('auth-guest');
+      const authUser = document.getElementById('auth-user');
+      const navDashboard = document.getElementById('nav-dashboard');
+      const productBtn = document.getElementById('open-product-modal-btn');
+
       if (currentUser && userProfile) {
-        document.getElementById('auth-guest').classList.add('hidden');
-        document.getElementById('auth-user').classList.remove('hidden');
-        document.getElementById('user-display-name').innerText = userProfile.full_name;
-        document.getElementById('nav-dashboard').classList.remove('hidden');
-        if (userProfile.role === 'seller') {
-          document.getElementById('open-product-modal-btn').classList.remove('hidden');
+        if (authGuest) authGuest.classList.add('hidden');
+        if (authUser) authUser.classList.remove('hidden');
+        const nameDisplay = document.getElementById('user-display-name');
+        if (nameDisplay) nameDisplay.innerText = userProfile.full_name;
+        if (navDashboard) navDashboard.classList.remove('hidden');
+        if (userProfile.role === 'seller' && productBtn) {
+          productBtn.classList.remove('hidden');
         }
       } else {
-        document.getElementById('auth-guest').classList.remove('hidden');
-        document.getElementById('auth-user').classList.add('hidden');
-        document.getElementById('nav-dashboard').classList.add('hidden');
-        document.getElementById('open-product-modal-btn').classList.add('hidden');
+        if (authGuest) authGuest.classList.remove('hidden');
+        if (authUser) authUser.classList.add('hidden');
+        if (navDashboard) navDashboard.classList.add('hidden');
+        if (productBtn) productBtn.classList.add('hidden');
       }
     }
 
     async function loadProducts() {
       const grid = document.getElementById('product-grid');
+      if (!grid) return;
+      
+      if (!supabase) {
+        grid.innerHTML = '<div class="col-span-full p-8 bg-blue-50 border border-blue-200 rounded-2xl text-center"><p class="text-blue-800 font-semibold">Supabase credentials are not configured yet.</p><p class="text-sm text-blue-600 mt-1">Please update `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `index.html` to view products.</p></div>';
+        return;
+      }
+
       grid.innerHTML = '<p class="text-slate-500">Loading catalogue...</p>';
 
       const { data: products, error } = await supabase.from('products').select('*');
-      if (error || !products.length) {
-        grid.innerHTML = '<p class="text-slate-500">No office supplies listed yet.</p>';
+      if (error || !products || !products.length) {
+        grid.innerHTML = '<p class="text-slate-500">No office supplies listed yet. Be the first seller to add products!</p>';
         return;
       }
 
@@ -438,21 +458,27 @@
     async function buyProduct(productId, price) {
       if (!currentUser) return openModal('login-modal');
 
-      const response = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId, price, buyerId: currentUser.id })
-      });
-      const data = await response.json();
-      if (data.checkoutUrl) {
-        window.location.href = data.checkoutUrl;
-      } else {
-        alert('Checkout initialization failed.');
+      try {
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ productId, price, buyerId: currentUser.id })
+        });
+        const data = await response.json();
+        if (data.checkoutUrl) {
+          window.location.href = data.checkoutUrl;
+        } else {
+          alert('Checkout initialization failed.');
+        }
+      } catch (err) {
+        alert('Server connection error during checkout. Make sure your backend API is deployed on Vercel.');
       }
     }
 
     async function handlePostProduct(e) {
       e.preventDefault();
+      if (!supabase) return;
+
       const title = document.getElementById('prod-title').value;
       const description = document.getElementById('prod-desc').value;
       const price = parseFloat(document.getElementById('prod-price').value);
@@ -468,20 +494,19 @@
     }
 
     async function loadDashboardHistory() {
-      if (!userProfile) return;
+      if (!supabase || !userProfile) return;
       const tbody = document.getElementById('history-table-body');
       const titleEl = document.getElementById('history-title');
       const roleLabel = document.getElementById('dashboard-role-label');
 
-      roleLabel.innerText = `Role: ${userProfile.role.toUpperCase()} (GCash: ${userProfile.gcash_number || 'Not Set'})`;
+      if (roleLabel) roleLabel.innerText = `Role: ${userProfile.role.toUpperCase()} (GCash: ${userProfile.gcash_number || 'Not Set'})`;
 
       if (userProfile.role === 'seller') {
-        titleEl.innerText = 'Sales History';
-        // Fetch orders for seller products
+        if (titleEl) titleEl.innerText = 'Sales History';
         const { data } = await supabase.from('orders').select('*, products!inner(seller_id, title)').eq('products.seller_id', currentUser.id);
         renderHistoryTable(data);
       } else {
-        titleEl.innerText = 'My Bought History';
+        if (titleEl) titleEl.innerText = 'My Bought History';
         const { data } = await supabase.from('orders').select('*').eq('buyer_id', currentUser.id);
         renderHistoryTable(data);
       }
@@ -489,6 +514,7 @@
 
     function renderHistoryTable(orders) {
       const tbody = document.getElementById('history-table-body');
+      if (!tbody) return;
       if (!orders || !orders.length) {
         tbody.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-slate-500">No transaction records found.</td></tr>';
         return;
