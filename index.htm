@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexOffice | Professional Office Supplies & Workplace Solutions</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl font-black tracking-tight text-blue-600">APEX<span class="text-slate-800">OFFICE</span></span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+        <button onclick="switchView('home')" class="hover:text-blue-600 transition-colors">Home</button>
+        <button onclick="switchView('store')" class="hover:text-blue-600 transition-colors">Store Page</button>
+        <button onclick="switchView('about')" class="hover:text-blue-600 transition-colors">About Us</button>
+        <button onclick="switchView('contact')" class="hover:text-blue-600 transition-colors">Contacts</button>
+        <button id="nav-dashboard" onclick="switchView('dashboard')" class="hidden hover:text-blue-600 transition-colors">Seller Dashboard</button>
+      </nav>
+      <div class="flex items-center gap-4">
+        <div id="auth-guest" class="flex items-center gap-3">
+          <button onclick="openModal('login-modal')" class="text-sm font-semibold text-slate-700 hover:text-blue-600 px-4 py-2">Login</button>
+          <button onclick="openModal('register-modal')" class="text-sm font-semibold bg-blue-600 text-white px-5 py-2.5 rounded-lg shadow-sm hover:bg-blue-700 transition-all">Register</button>
+        </div>
+        <div id="auth-user" class="hidden flex items-center gap-4">
+          <span id="user-display-name" class="text-sm font-medium text-slate-600"></span>
+          <button onclick="logout()" class="text-sm font-semibold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-md transition-colors">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWS CONTAINER -->
+  <main>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view-section">
+      <!-- Hero Section (Rule of Thirds Design) -->
+      <div class="max-w-7xl mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+        <div class="lg:col-span-2 space-y-6">
+          <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Workspace Perfection</span>
+          <h1 class="text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-tight">
+            Elevate Your Productivity with Premium <span class="text-blue-600">Office Essentials</span>
+          </h1>
+          <p class="text-lg text-slate-600 leading-relaxed max-w-xl">
+            Discover ergonomic furniture, high-performance writing materials, and enterprise-grade organization tools designed for modern professionals.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-4">
+            <button onclick="switchView('store')" class="bg-blue-600 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-blue-500/25 hover:bg-blue-700 transition-all">
+              Explore Store
+            </button>
+            <button onclick="openModal('register-modal')" class="bg-white border border-slate-300 font-semibold text-slate-700 px-8 py-4 rounded-xl hover:bg-slate-100 transition-all">
+              Become a Seller
+            </button>
+          </div>
+        </div>
+        <div class="bg-blue-900 rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+          <div class="absolute -right-12 -bottom-12 w-64 h-64 bg-blue-600/30 rounded-full blur-3xl"></div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Instant Procurement</h3>
+            <p class="text-blue-200 text-sm">Secure payments via PayMongo & GCash supported instantly on all items.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur p-4 rounded-xl border border-white/10 mt-8">
+            <div class="text-2xl font-black">100%</div>
+            <div class="text-xs text-blue-200">Verified Workplace Brands</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURES SECTION -->
+      <div class="bg-white py-20 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 class="text-3xl font-bold tracking-tight">Why Choose ApexOffice</h2>
+            <p class="text-slate-600">Engineered to supply high-efficiency workspaces effortlessly.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
+              <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-xl">📦</div>
+              <h3 class="text-xl font-bold">Fast Fleet Shipping</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">Direct nationwide dispatch for bulk or individual workplace orders.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
+              <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-xl">💳</div>
+              <h3 class="text-xl font-bold">GCash & Cards</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">Seamless checkout via PayMongo supporting GCash, Maya, and major credit cards.</p>
+            </div>
+            <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
+              <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-xl">⭐</div>
+              <h3 class="text-xl font-bold">Verified Ratings</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">Read authentic reviews from enterprise buyers before making your choice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORE PAGE VIEW -->
+    <section id="view-store" class="view-section hidden max-w-7xl mx-auto px-6 py-16">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight">Office Supplies Catalogue</h2>
+          <p class="text-slate-600 mt-1">Browse products listed by certified vendors.</p>
+        </div>
+      </div>
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Dynamic products load here -->
+      </div>
+    </section>
+
+    <!-- ABOUT US VIEW -->
+    <section id="view-about" class="view-section hidden max-w-5xl mx-auto px-6 py-20 space-y-8">
+      <h2 class="text-4xl font-extrabold">About ApexOffice</h2>
+      <p class="text-lg text-slate-600 leading-relaxed">
+        ApexOffice is a cutting-edge platform connecting top-tier office supply vendors directly with enterprises and individuals. We streamline procurement through robust inventory tracking, transparent user feedback, and secure instant payment integrations via PayMongo.
+      </p>
+    </section>
+
+    <!-- CONTACTS VIEW -->
+    <section id="view-contact" class="view-section hidden max-w-5xl mx-auto px-6 py-20 space-y-8">
+      <h2 class="text-4xl font-extrabold">Contact Support</h2>
+      <p class="text-slate-600">Have questions regarding orders or bulk shipping? Reach out to our team.</p>
+      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm max-w-xl space-y-4">
+        <p class="font-medium">Email: <span class="text-blue-600">support@apexoffice.com</span></p>
+        <p class="font-medium">Hotline: <span class="text-blue-600">+63 (2) 8888-APEX</span></p>
+        <p class="font-medium">Office: <span class="text-slate-600">BGC Corporate Center, Taguig City, Metro Manila</span></p>
+      </div>
+    </section>
+
+    <!-- SELLER / BUYER DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view-section hidden max-w-7xl mx-auto px-6 py-16 space-y-12">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-6">
+        <div>
+          <h2 class="text-3xl font-extrabold">Account Dashboard</h2>
+          <p id="dashboard-role-label" class="text-sm text-blue-600 font-semibold mt-1">Role: Buyer</p>
+        </div>
+        <button id="open-product-modal-btn" onclick="openModal('product-modal')" class="hidden bg-blue-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-blue-700 shadow-sm">
+          + Post New Product
+        </button>
+      </div>
+      
+      <!-- Sales or Bought History -->
+      <div class="space-y-6">
+        <h3 class="text-xl font-bold" id="history-title">Transaction History</h3>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs font-semibold uppercase tracking-wider">
+                <th class="p-4">Order ID</th>
+                <th class="p-4">Total Amount</th>
+                <th class="p-4">Payment Status</th>
+                <th class="p-4">Date</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body" class="divide-y divide-slate-100 text-sm text-slate-600">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SITEMAP & FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 mt-24 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div class="space-y-4">
+        <span class="text-2xl font-black text-white tracking-tight">APEX<span class="text-blue-500">OFFICE</span></span>
+        <p class="text-sm leading-relaxed">Your premier workplace equipment partner equipped with secure PayMongo checkout & AI support.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Sitemap & Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><button onclick="switchView('home')" class="hover:text-white transition-colors">Home Page</button></li>
+          <li><button onclick="switchView('store')" class="hover:text-white transition-colors">Store Catalogue</button></li>
+          <li><button onclick="switchView('about')" class="hover:text-white transition-colors">About Us</button></li>
+          <li><button onclick="switchView('contact')" class="hover:text-white transition-colors">Contact Support</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Legal & Security</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">GCash Payment Terms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Secure Checkout</h4>
+        <p class="text-sm">Powered by PayMongo & Supabase Database Architecture.</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+      &copy; 2026 ApexOffice Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- MODALS (Login, Register, Add Product, Review) -->
+  <div id="login-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
+      <div class="flex justify-between items-center">
+        <h3 class="text-2xl font-bold">Welcome Back</h3>
+        <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-slate-600 font-bold">&times;</button>
+      </div>
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Email Address</label>
+          <input type="email" id="login-email" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Password</label>
+          <input type="password" id="login-password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+        </div>
+        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="register-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
+      <div class="flex justify-between items-center">
+        <h3 class="text-2xl font-bold">Create Account</h3>
+        <button onclick="closeModal('register-modal')" class="text-slate-400 hover:text-slate-600 font-bold">&times;</button>
+      </div>
+      <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Full Name</label>
+          <input type="text" id="reg-name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Email Address</label>
+          <input type="email" id="reg-email" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Password</label>
+          <input type="password" id="reg-password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">GCash Number (e.g. 0917XXXXXXX)</label>
+          <input type="text" id="reg-gcash" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Account Role</label>
+          <select id="reg-role" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm bg-white">
+            <option value="buyer">Buyer (Purchase Office Supplies)</option>
+            <option value="seller">Seller (Post & Sell Products)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors">Register Now</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="product-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
+      <div class="flex justify-between items-center">
+        <h3 class="text-2xl font-bold">Post Office Supply Product</h3>
+        <button onclick="closeModal('product-modal')" class="text-slate-400 hover:text-slate-600 font-bold">&times;</button>
+      </div>
+      <form id="product-form" onsubmit="handlePostProduct(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Product Title</label>
+          <input type="text" id="prod-title" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Description</label>
+          <textarea id="prod-desc" required rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Price (PHP)</label>
+            <input type="number" step="0.01" id="prod-price" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Stock</label>
+            <input type="number" id="prod-stock" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Image URL</label>
+          <input type="url" id="prod-image" placeholder="https://..." required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+        </div>
+        <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700">Publish Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VOICEFLOW AI CHATBOT EMBED -->
+  <script type="text/javascript">
+    (function(d, t) {
+      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      v.onload = function() {
+        window.voiceflow.chat.load({
+          verify: { projectID: 'YOUR_VOICEFLOW_PROJECT_ID' },
+          url: 'general-runtime.voiceflow.com',
+          versionID: 'production'
+        });
+      }
+      v.src = "https://cdn.voiceflow.com/widget/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
+    })(document, 'script');
+  </script>
+
+  <!-- APP FRONTEND LOGIC -->
+  <script>
+    // Initialize Supabase Client
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let currentUser = null;
+    let userProfile = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        currentUser = session.user;
+        await fetchUserProfile();
+      }
+      updateAuthUI();
+      loadProducts();
+    });
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      window.scrollTo(0,0);
+      if (viewName === 'store') loadProducts();
+      if (viewName === 'dashboard') loadDashboardHistory();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+      const full_name = document.getElementById('reg-name').value;
+      const gcash_number = document.getElementById('reg-gcash').value;
+      const role = document.getElementById('reg-role').value;
+
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      if (error) return alert(error.message);
+
+      if (data.user) {
+        await supabase.from('profiles').insert([{ id: data.user.id, email, full_name, gcash_number, role }]);
+        alert('Registration successful! Please log in.');
+        closeModal('register-modal');
+        openModal('login-modal');
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) return alert(error.message);
+
+      currentUser = data.user;
+      await fetchUserProfile();
+      updateAuthUI();
+      closeModal('login-modal');
+      switchView('store');
+    }
+
+    async function logout() {
+      await supabase.auth.signOut();
+      currentUser = null;
+      userProfile = null;
+      updateAuthUI();
+      switchView('home');
+    }
+
+    async function fetchUserProfile() {
+      const { data } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
+      userProfile = data;
+    }
+
+    function updateAuthUI() {
+      if (currentUser && userProfile) {
+        document.getElementById('auth-guest').classList.add('hidden');
+        document.getElementById('auth-user').classList.remove('hidden');
+        document.getElementById('user-display-name').innerText = userProfile.full_name;
+        document.getElementById('nav-dashboard').classList.remove('hidden');
+        if (userProfile.role === 'seller') {
+          document.getElementById('open-product-modal-btn').classList.remove('hidden');
+        }
+      } else {
+        document.getElementById('auth-guest').classList.remove('hidden');
+        document.getElementById('auth-user').classList.add('hidden');
+        document.getElementById('nav-dashboard').classList.add('hidden');
+        document.getElementById('open-product-modal-btn').classList.add('hidden');
+      }
+    }
+
+    async function loadProducts() {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = '<p class="text-slate-500">Loading catalogue...</p>';
+
+      const { data: products, error } = await supabase.from('products').select('*');
+      if (error || !products.length) {
+        grid.innerHTML = '<p class="text-slate-500">No office supplies listed yet.</p>';
+        return;
+      }
+
+      grid.innerHTML = '';
+      for (const prod of products) {
+        grid.innerHTML += `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <img src="${prod.image_url}" alt="${prod.title}" class="w-full h-48 object-cover bg-slate-100">
+            <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-lg text-slate-900">${prod.title}</h3>
+                <p class="text-sm text-slate-600 line-clamp-2 mt-1">${prod.description}</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                <span class="text-lg font-black text-blue-600">₱${Number(prod.price).toFixed(2)}</span>
+                <button onclick="buyProduct('${prod.id}', ${prod.price})" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-blue-600 transition-colors">
+                  Buy via PayMongo
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function buyProduct(productId, price) {
+      if (!currentUser) return openModal('login-modal');
+
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId, price, buyerId: currentUser.id })
+      });
+      const data = await response.json();
+      if (data.checkoutUrl) {
+        window.location.href = data.checkoutUrl;
+      } else {
+        alert('Checkout initialization failed.');
+      }
+    }
+
+    async function handlePostProduct(e) {
+      e.preventDefault();
+      const title = document.getElementById('prod-title').value;
+      const description = document.getElementById('prod-desc').value;
+      const price = parseFloat(document.getElementById('prod-price').value);
+      const stock = parseInt(document.getElementById('prod-stock').value);
+      const image_url = document.getElementById('prod-image').value;
+
+      const { error } = await supabase.from('products').insert([{ seller_id: currentUser.id, title, description, price, stock, image_url }]);
+      if (error) return alert(error.message);
+
+      alert('Product listed successfully!');
+      closeModal('product-modal');
+      loadProducts();
+    }
+
+    async function loadDashboardHistory() {
+      if (!userProfile) return;
+      const tbody = document.getElementById('history-table-body');
+      const titleEl = document.getElementById('history-title');
+      const roleLabel = document.getElementById('dashboard-role-label');
+
+      roleLabel.innerText = `Role: ${userProfile.role.toUpperCase()} (GCash: ${userProfile.gcash_number || 'Not Set'})`;
+
+      if (userProfile.role === 'seller') {
+        titleEl.innerText = 'Sales History';
+        // Fetch orders for seller products
+        const { data } = await supabase.from('orders').select('*, products!inner(seller_id, title)').eq('products.seller_id', currentUser.id);
+        renderHistoryTable(data);
+      } else {
+        titleEl.innerText = 'My Bought History';
+        const { data } = await supabase.from('orders').select('*').eq('buyer_id', currentUser.id);
+        renderHistoryTable(data);
+      }
+    }
+
+    function renderHistoryTable(orders) {
+      const tbody = document.getElementById('history-table-body');
+      if (!orders || !orders.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-slate-500">No transaction records found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = '';
+      for (const ord of orders) {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="p-4 font-mono text-xs">${ord.id}</td>
+            <td class="p-4 font-semibold text-slate-900">₱${Number(ord.total_amount).toFixed(2)}</td>
+            <td class="p-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${ord.payment_status === 'paid' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${ord.payment_status}</span></td>
+            <td class="p-4">${new Date(ord.created_at).toLocaleDateString()}</td>
+          </tr>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
