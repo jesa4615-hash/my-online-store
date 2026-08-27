@@ -4,6 +4,7 @@
   "description": "Office supplies e-commerce with PayMongo and Supabase",
   "main": "index.html",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "node-fetch": "^2.6.7"
   }
 }
